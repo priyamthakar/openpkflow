@@ -3,14 +3,14 @@
 
 version: 2
 updates:
-  # Python dependencies (pip)
+  # Web API Python dependencies (pip) - keep pyproject.toml library floors broad
   - package-ecosystem: "pip"
-    directory: "/"
+    directory: "/api"
     schedule:
       interval: "weekly"
       day: "monday"
       time: "09:00"
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 5
     reviewers:
       - "priyamthakar"
     labels:
@@ -19,14 +19,10 @@ updates:
     commit-message:
       prefix: "deps"
       include: "scope"
-    ignore:
-      # Ignore patch updates for major dependencies unless security-related
-      - dependency-name: "numpy"
-        update-types: ["version-update:semver-patch"]
-      - dependency-name: "pandas"
-        update-types: ["version-update:semver-patch"]
-      - dependency-name: "scipy"
-        update-types: ["version-update:semver-patch"]
+    groups:
+      api-dependencies:
+        patterns:
+          - "*"
 
   # GitHub Actions
   - package-ecosystem: "github-actions"
@@ -44,3 +40,7 @@ updates:
     commit-message:
       prefix: "ci"
       include: "scope"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
